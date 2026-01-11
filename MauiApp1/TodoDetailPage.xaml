@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.TodoDetailPage"
+             Title="Görev Detayı"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="{DynamicResource CardBackgroundColor}" Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Opacity="0.1" Radius="5"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label Text="Başlık" FontSize="14" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Entry x:Name="TitleEntry" Placeholder="Görev başlığı" TextColor="{DynamicResource PrimaryTextColor}"/>
+                    
+                    <Label Text="Detay" FontSize="14" TextColor="{DynamicResource SecondaryTextColor}"/>
+                    <Editor x:Name="DetailEditor" Placeholder="Görev detayları..." HeightRequest="100" TextColor="{DynamicResource PrimaryTextColor}" BackgroundColor="{DynamicResource InputBackgroundColor}" Margin="0,5"/>
+                    
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="Tarih" FontSize="14" TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Border StrokeShape="RoundRectangle 10" StrokeThickness="1" Stroke="{DynamicResource SeparatorColor}" BackgroundColor="{DynamicResource InputBackgroundColor}" Padding="10,0">
+                                <DatePicker x:Name="TaskDatePicker" Format="dd.MM.yyyy" TextColor="{DynamicResource PrimaryTextColor}" BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Saat" FontSize="14" TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Border StrokeShape="RoundRectangle 10" StrokeThickness="1" Stroke="{DynamicResource SeparatorColor}" BackgroundColor="{DynamicResource InputBackgroundColor}" Padding="10,0">
+                                <TimePicker x:Name="TaskTimePicker" Format="HH:mm" TextColor="{DynamicResource PrimaryTextColor}" BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                    
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Label Text="Tamamlandı mı?" VerticalOptions="Center" TextColor="{DynamicResource PrimaryTextColor}"/>
+                        <Switch x:Name="IsDoneSwitch" OnColor="#4CAF50" ThumbColor="#4e54c8"/>
+                    </HorizontalStackLayout>
+                    
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Kaydet" Clicked="OnSaveClicked" BackgroundColor="#4e54c8" TextColor="White" CornerRadius="10" HeightRequest="50" FontAttributes="Bold" Shadow="{Shadow Brush=Black, Offset='0,4', Opacity=0.2}"/>
+            <Button Text="İptal" Clicked="OnCancelClicked" BackgroundColor="{DynamicResource InputBackgroundColor}" TextColor="{DynamicResource PrimaryTextColor}" CornerRadius="10" HeightRequest="50" FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

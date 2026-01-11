@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.SettingsPage"
+             Title="Ayarlar"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <VerticalStackLayout Spacing="20" Padding="20">
+        
+        <Frame CornerRadius="10" Padding="15" BackgroundColor="{DynamicResource CardBackgroundColor}" HasShadow="False">
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Label Text="Karanlık Mod" VerticalOptions="Center" FontSize="18" FontAttributes="Bold" HorizontalOptions="StartAndExpand" TextColor="{DynamicResource PrimaryTextColor}"/>
+                <Switch x:Name="ThemeSwitch" Toggled="OnThemeSwitchToggled" OnColor="#4e54c8" />
+            </HorizontalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>

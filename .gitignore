@@ -1,0 +1,11 @@
+MauiApp1/bin/
+MauiApp1/obj/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.DS_Store
+[Dd]ebug/
+[Rr]elease/
+*.lock.json

@@ -1,0 +1,62 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.NewsPage"
+             Title="Haberler"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        
+        <!-- Kategoriler (Yatay Kaydırma) -->
+        <CollectionView x:Name="categoriesList" Grid.Row="0" Margin="0,15,0,5" HeightRequest="50" SelectionMode="Single" SelectionChanged="OnCategorySelected">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                     <Border StrokeShape="RoundRectangle 20" StrokeThickness="0" BackgroundColor="{Binding BackgroundColor}" Padding="15,10" Margin="5,0">
+                         <Label Text="{Binding Name}" TextColor="{Binding TextColor}" FontAttributes="Bold"/>
+                     </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Yükleme Indikatörü -->
+        <ActivityIndicator x:Name="LoadingSpinner" IsRunning="True" IsVisible="False" Color="#4e54c8" HorizontalOptions="Center" VerticalOptions="Center" Grid.Row="1" Margin="20"/>
+
+        <!-- Haber Listesi -->
+        <CollectionView x:Name="newsList" Grid.Row="2" SelectionMode="None" Margin="10">
+            <CollectionView.ItemsLayout>
+                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="{DynamicResource CardBackgroundColor}" Padding="10">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,3" Opacity="0.1" Radius="5"/>
+                        </Border.Shadow>
+                        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10">
+                            <!-- Resim -->
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFill" HeightRequest="200" WidthRequest="350" HorizontalOptions="Center">
+                                <Image.Clip>
+                                    <RoundRectangleGeometry CornerRadius="10,10,0,0" Rect="0,0,350,200"/>
+                                </Image.Clip>
+                            </Image>
+                            
+                            <!-- Başlık -->
+                            <Label Text="{Binding Title}" Grid.Row="1" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource PrimaryTextColor}" LineBreakMode="TailTruncation" MaxLines="2"/>
+                            
+                            <!-- Tarih ve Link-->
+                            <HorizontalStackLayout Grid.Row="2" Spacing="10">
+                                <Label Text="{Binding PubDate}" FontSize="12" TextColor="{DynamicResource SecondaryTextColor}"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnNewsTapped" CommandParameter="{Binding Link}"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
